@@ -586,3 +586,32 @@ Rules (cfg.val, main_09_validation.m): absolute time, no shift; first/last 60 s 
 cross-correlation (±20 s, 60-s high-pass); EF bias = (HRs−HRrest)/(HRw−HRrest) − 1.
 Acceptance, decided on all runs pooled (10–11 Dec): |EF bias| ≤ 2 % and steady LoA
 within ±5 bpm. Single runs are provisional.
+
+---
+
+## 2026-11-29 / 12-01 — Validation runs 2 and 3 (descriptive notes, not new rules)
+
+Steady-segment results (cfg.val rules of 27 Nov), strap HR always confirmed by the RR file
+(2-min means within 1 bpm):
+
+| run | time | clothing | watch temp. | bias | 95 % LoA | EF bias |
+|---|---|---|---|---|---|---|
+| 1 (27 Nov) | 09:05 | long sleeves, gloves | 14–23 °C | −0.6 | −11.6 / +10.3 | +0.7 % |
+| 2 (29 Nov) | 12:30 | short sleeves, no gloves | 14–15 °C | −7.8 | −18.2 / +2.6 | +7.8 % |
+| 3 (1 Dec) | 07:50 | long sleeves, gloves, watch under the sleeve | 9–10 °C | +8.0 | −13.3 / +29.2 | −7.4 % |
+
+- Run 2: the optical HR stays 6–15 bpm low for most of the run (signal loss).
+- Run 3: the optical HR rises to 155–170 bpm while the heart is at 143–149; cadence is
+  172–175 spm and the watch reads ~167–175 in the strides → probable cadence lock.
+- Run 1: signal loss in strides 2–4 (−11.5 bpm) and a slow start (first 2–3 min).
+- Errors change sign between runs (pooled steady bias ≈ −0.6 bpm, but ±8 % EF per run).
+  The pre-registered LoA criterion (±5 bpm) is not met; formal verdict on 10–11 Dec.
+- Hypothesis formed AFTER seeing the data (to treat as exploratory): a cold sensor
+  (low ambient temperature, early morning) weakens the optical signal; clothing alone
+  does not prevent it (run 3). Planned run 4: midday, watch under the sleeve.
+
+Morning HRV protocol: until 1 Dec the athlete stood up briefly to take strap and phone,
+then lay down and started the recording (same every day; first 60 s are dropped). From
+2 Dec: strap and phone on the bedside table; if he has to stand up, wait 2 min lying
+down before starting. Late measurements (26, 28, 29 Nov, 10:00–11:30) are the low ones
+(ln rMSSD 4.10–4.26, HR 53–60) — valid, kept in the series.
