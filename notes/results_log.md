@@ -615,3 +615,19 @@ then lay down and started the recording (same every day; first 60 s are dropped)
 2 Dec: strap and phone on the bedside table; if he has to stand up, wait 2 min lying
 down before starting. Late measurements (26, 28, 29 Nov, 10:00–11:30) are the low ones
 (ln rMSSD 4.10–4.26, HR 53–60) — valid, kept in the series.
+
+---
+
+## 2026-12-03 — Validation run 4 (last of the series)
+
+11:44, ambient ~3 °C. Wrist covered by two sleeves (thermal base layer + light sweatshirt)
+and a glove; watch temperature 22–24 °C for the whole run (vs 9–10 °C in run 3).
+Steady: bias −0.1 bpm, SD 4.4, 95 % LoA −8.9 / +8.6, 85 % within ±5 bpm, EF bias +0.1 %.
+The remaining spread comes mostly from the first 5–8 min (optical slow to follow the HR
+rise). Lag estimate (+12 s, correlation 0.37) not meaningful: a very even run.
+
+Exploratory (hypothesis formed after runs 2–3): EF bias vs watch temperature —
+run 1 14–23 °C +0.7 %; run 2 14–15 °C +7.8 %; run 3 9–10 °C −7.4 %; run 4 22–24 °C +0.1 %.
+Warm sensor → small error; cold sensor → large error of either sign. n = 4: to present as
+exploratory, not as proof. Practical recipe that worked: double sleeve + glove over the watch.
+Formal verdict and sensor decision: 10–11 Dec.
