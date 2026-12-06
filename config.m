@@ -186,4 +186,24 @@ function cfg = config()
     % 95 % limits of agreement in "steady" are within +-5 bpm.
     cfg.val.accEF      = 0.02;        % [-]
     cfg.val.accLoA     = 5;           % [bpm]
+
+    % --- Phase 2: step tests on the track (main_10_steptest.m) ---------------------
+    % Rules fixed on 6 Dec 2026, BEFORE the first test (10 Dec).
+    % Protocol: 15' easy warm-up + 4 x (4' at ~10 km/h + 4' at ~13 km/h, no pauses) +
+    % cool-down; chest strap on the watch, "Log HRV" on, Auto Lap OFF, LAP pressed at
+    % every change of speed (8 laps of ~240 s), same time of day for every test.
+    cfg.step.dates      = [datetime(2026,12,10), datetime(2027,1,14), ...
+                           datetime(2027,2,4),   datetime(2027,2,18)];
+    cfg.step.nStages    = 8;                % 4 x (slow + fast)
+    cfg.step.stageDur   = 240;              % [s]
+    cfg.step.lapDur     = [200 280];        % [s] laps accepted as stages
+    % if the LAP button was forgotten: local clock time of the start of stage 1
+    % (read from the watch file by hand), else NaT
+    cfg.step.manualStart = NaT(1, 4);
+    cfg.step.hrLast     = 60;               % [s] model-free HR/EF: last 60 s of a stage
+    cfg.step.dfaWin     = 120;              % [s] DFA alpha1: last 120 s of a stage
+    cfg.step.dfaN       = [4 16];           % [beats] box sizes of alpha1
+    cfg.step.artTol     = 0.05;             % [-] beat artifact: |rr - median of 11| > 5 %
+    cfg.step.maxArt     = 0.05;             % [-] window valid if artifacts <= 5 %
+    cfg.step.alphaVT1   = 0.75;             % alpha1 at the first ventilatory threshold
 end

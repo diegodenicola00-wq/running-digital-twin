@@ -631,3 +631,29 @@ run 1 14–23 °C +0.7 %; run 2 14–15 °C +7.8 %; run 3 9–10 °C −7.4 %; r
 Warm sensor → small error; cold sensor → large error of either sign. n = 4: to present as
 exploratory, not as proof. Practical recipe that worked: double sleeve + glove over the watch.
 Formal verdict and sensor decision: 10–11 Dec.
+Confounds of run 4 (told by the athlete after the run): he could not see the watch, so he
+paced by the strap HR shown live on the phone (target < 148 bpm, the easy-run target of
+his plan), phone in the LEFT hand, watch on the RIGHT wrist. So (a) the HR was kept very
+even by the athlete acting as a closed-loop controller (fewer transients, easier for the
+optical sensor); (b) the watch arm swung normally (phone in the other hand), so a change
+of arm motion is unlikely to explain the result. Warm sensor and even HR are confounded
+in this run.
+
+---
+
+## 2026-12-06 — "Log HRV" on the watch works; step-test rules fixed (before test 1)
+
+Easy 10 km with the HRM 600 connected to the Instinct 2 Solar and Log HRV on: the FIT has
+3450 'hrv' messages, 8595 RR intervals, sum 3460 s for a 3441 s recording → complete
+(unlike the phone, which loses beats above ~120 bpm). Artifacts (> 5 % from the local
+median) ~1–2.5 % per 2-min window. Exploratory DFA alpha1 on 2-min windows: 0.63–0.70 at
+147–153 bpm, 1.15 at 142 bpm. This run's HR comes from the strap, not the wrist: flag it
+when the sensor decision (10–11 Dec) is applied to the load/EF series.
+
+Step-test rules (cfg.step, main_10_steptest.m), fixed today, before test 1 (10 Dec):
+stages = 8 consecutive laps of 200–280 s (LAP at every change of speed, Auto Lap off);
+input = lap average speed; first-order model tau·HR' = −HR + a + K·u + d·t fitted by
+least squares on the strap HR → K, tau, drift, RMSE, steady HR at 10 and 13 km/h;
+model-free HR and EF in the last 60 s of each stage; DFA alpha1 (n = 4–16) on the last
+120 s of each stage, artifacts > 5 % removed, window valid if ≤ 5 % artifacts;
+0.75 ~ VT1. Comparison across the 4 tests (10 Dec, 14 Jan, 4 Feb, 18 Feb) from April.
