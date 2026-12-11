@@ -657,3 +657,53 @@ least squares on the strap HR → K, tau, drift, RMSE, steady HR at 10 and 13 km
 model-free HR and EF in the last 60 s of each stage; DFA alpha1 (n = 4–16) on the last
 120 s of each stage, artifacts > 5 % removed, window valid if ≤ 5 % artifacts;
 0.75 ~ VT1. Comparison across the 4 tests (10 Dec, 14 Jan, 4 Feb, 18 Feb) from April.
+
+---
+
+## 2026-12-10 — Step test 1 (track, 19:14, ~10–14 °C, evening)
+
+Deviation: GPS problems during the warm-up → the athlete finished the warm-up by feel,
+DELETED that activity and started a new one at the start of stage 1. Not recorded:
+15' warm-up + 10' cool-down at 6:15–6:30 /km, HR < 145 (≈ 30 TRIMP, ≈ 4 easy km).
+Handled like the 21 Nov shakeout: noted, not corrected (negligible for the model).
+GPS was fine during the 8 stages (lap times consistent with the track distance).
+Future tests: same time (~19:15), wait for GPS standing still, never stop the activity.
+
+Results (main_10_steptest, rules of 6 Dec):
+- stages from laps; speeds 9.96–10.05 and 12.93–13.09 km/h; RR 4797 beats, cover 1.005;
+  artifacts 0–1.8 % per window.
+- first-order model: K = 6.45 bpm per km/h, tau = 36 s, drift = +0.31 bpm/min,
+  RMSE = 2.7 bpm; steady HR at 10 / 13 km/h (mid-test) = 141.3 / 160.7 bpm.
+- last-60-s HR, slow stages: 133.8 → 135.8 → 141.8 → 145.1 (drift); fast: 161.6, 158.8,
+  161.2, 164.7. EF slow 1.87 → 1.67, fast 1.82–1.89.
+- DFA alpha1: slow 0.80–0.92 (mean 0.85), fast 0.49–0.68 (mean 0.60) → the 0.75 crossing
+  (≈ VT1) lies between 10 and 13 km/h.
+- Exploratory (not a pre-registered output): linear fit of alpha1 vs stage HR (r = −0.87)
+  crosses 0.75 at ≈ 148 bpm, ≈ 11.2 km/h (5:21 /km) — consistent with the easy-run HR cap
+  (148) of the athlete's plan.
+
+## 2026-12-11 — Validation: formal verdict (rules of 27 Nov)
+
+Pooled over the 4 runs, "steady" segment (n = 8922 s): bias −0.5 bpm, SD of the
+differences 8.9 bpm (within + between runs), 95 % LoA −18.0 / +16.9 bpm, 54.5 % of the
+samples within ±5 bpm, EF bias +0.5 %. Per run EF bias: +0.7, +7.8, −7.4, +0.1 %.
+Criterion: |EF bias| ≤ 2 % → met on average; LoA within ±5 bpm → NOT met.
+VERDICT: the optical HR is NOT accepted for single-run efficiency measurements in these
+(winter) conditions. On average it is unbiased (no systematic offset detected, but the
+uncertainty of the mean offset is large: run-to-run SD of the EF bias ≈ 6 %).
+Sensor decision: see next entry.
+
+## 2026-12-11 — Sensor decision (athlete's choice, after the verdict)
+
+Option B: from 12 Dec 2026 every run is recorded with the HRM 600 chest strap connected to
+the watch, Log HRV on (cfg.device.strapFrom). Reason given by the athlete: with the strap he
+trains better, because he sees the true HR and modulates the pace on it.
+Consequences, fixed now:
+- the Stramilano prediction (by 19 Mar) uses the November method unchanged: no correction
+  for the sensor change. The validation estimate of the offset (EF +0.5 %, uncertainty of
+  the mean ≈ ±4 %) is reported in the prediction as an extra, unquantified source of error;
+- the EF series has a known break on 12 Dec (optical → strap): in the April analysis the
+  baseline before/after is compared, and runs after 12 Dec are expected to be less noisy;
+- runs on 6, 8 and 10 Dec were already recorded with the strap;
+- note for the model: the athlete now regulates easy runs on HR (cap 148 bpm), i.e. closed
+  loop on HR: speed, not HR, becomes the free variable of easy runs.

@@ -13,5 +13,10 @@ function export_report_figure(fig, name, cfg)
         theme(fig, 'light');            % R2025a+: dark desktop theme -> light figure
     catch
     end
-    exportgraphics(fig, fullfile(outDir, [name '.pdf']), 'ContentType', 'vector');
+    % the report copy must never stop an analysis script: on failure warn and go on
+    try
+        exportgraphics(fig, fullfile(outDir, [name '.pdf']), 'ContentType', 'vector');
+    catch err
+        warning('Report figure %s.pdf not saved: %s', name, err.message);
+    end
 end

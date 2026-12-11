@@ -24,6 +24,10 @@ function cfg = config()
     %   Garmin Vivoactive 4S       until 2025-11-02
     %   Garmin Instinct 2 Solar    from  2025-11-03
     cfg.device.change = datetime(2025, 11, 3);   % data before this: different sensor
+    % Phase 2 decision (11 Dec 2026, results_log): from 12 Dec all runs with the HRM 600 chest
+    % strap on the watch (before: wrist optical HR). Recorded for the analysis; the Stramilano
+    % prediction keeps the November method (no correction for the sensor change).
+    cfg.device.strapFrom = datetime(2026, 12, 12);
 
     % --- analysis windows ------------------------------------------------
     % dataStart: Nov 2025 -> Feb 2026 is pure burn-in for the model states
