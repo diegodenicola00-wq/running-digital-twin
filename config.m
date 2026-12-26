@@ -168,6 +168,9 @@ function cfg = config()
     % context notes (rule of 26 Nov 2026): tagged days stay in the main series;
     % one sensitivity check only, without the tags below.
     cfg.hrv.notesFile   = 'notes.csv';
+    % Dropbox folder where HRV Logger exports (sync_hrvlogger.m, rule of 21 Dec 2026)
+    cfg.hrv.dropbox     = fullfile(getenv('USERPROFILE'), 'Dropbox', 'Apps', ...
+                                   'Heart Rate Variability Logger');
     cfg.hrv.sensExclude = "sick";
 
     % --- Phase 2: optical (wrist) HR vs chest strap, validation runs ---------------
@@ -210,4 +213,14 @@ function cfg = config()
     cfg.step.artTol     = 0.05;             % [-] beat artifact: |rr - median of 11| > 5 %
     cfg.step.maxArt     = 0.05;             % [-] window valid if artifacts <= 5 %
     cfg.step.alphaVT1   = 0.75;             % alpha1 at the first ventilatory threshold
+
+    % --- Ski week (rule fixed on 11 Dec 2026, before the data exist) -----------------
+    % 27 Feb - 6 Mar 2027 (no running expected; back to training on Mon 8 Mar).
+    % MAIN analysis and Stramilano prediction: input = running TRIMP only, as in November
+    % (main_01_pipeline keeps running activities only) -> ski days count as w = 0.
+    % SENSITIVITY (reported next to the prediction, not replacing it): ski sessions
+    % recorded with watch + chest strap; their Banister TRIMP (same HR formula) added to w.
+    cfg.ski.from = datetime(2027, 2, 27);
+    cfg.ski.to   = datetime(2027, 3, 6);
+    cfg.ski.back = datetime(2027, 3, 8);
 end

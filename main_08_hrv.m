@@ -15,6 +15,7 @@ clear; clc;
 startup_project;
 cfg = config();
 H = cfg.hrv;
+sync_hrvlogger(cfg);                                     % new exports from Dropbox
 
 files = dir(fullfile(H.dir, '*_RR_*.csv'));
 if isempty(files), error('No HRV Logger RR files in %s', H.dir); end

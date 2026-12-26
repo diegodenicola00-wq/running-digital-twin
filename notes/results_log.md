@@ -707,3 +707,16 @@ Consequences, fixed now:
 - runs on 6, 8 and 10 Dec were already recorded with the strap;
 - note for the model: the athlete now regulates easy runs on HR (cap 148 bpm), i.e. closed
   loop on HR: speed, not HR, becomes the free variable of easy runs.
+
+## 2026-12-11 — Ski week: dates confirmed and load rule fixed (before the data exist)
+
+Ski week 27 Feb – 6 Mar 2027; back to running training on Mon 8 Mar (Stramilano 21 Mar,
+prediction committed by 19 Mar). Rule (cfg.ski):
+- MAIN: input = running TRIMP only, exactly as in November → ski days have w = 0.
+  The ski week therefore looks to the model like 8 days of rest.
+- SENSITIVITY (reported next to the prediction, never replacing it): each ski session
+  recorded with watch + chest strap (activity "Ski"/"Sci"), Banister TRIMP from the same HR
+  formula added to w. No expected direction is stated: the ski load ends 15 days before
+  the race, when (tau1 = 42 d, tau2 = 7 d) its fatigue has mostly decayed but its fitness
+  part has not, and its effect on the prediction goes through the estimated states.
+- Morning HRV continues during the ski week if possible; tag the days "travel"/"altitude".

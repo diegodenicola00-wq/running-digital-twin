@@ -36,7 +36,8 @@ day = datetime(d, 'InputFormat', 'yyyy-MM-dd');
 [u, ~, g] = unique(day);
 N = table(u, strings(numel(u),1), strings(numel(u),1), 'VariableNames', {'day','tag','note'});
 for i = 1:numel(u)
-    N.tag(i)  = strjoin(string(tg(g == i)), ';');
+    tgs = string(tg(g == i));  tgs = unique(tgs(tgs ~= ""), 'stable');   % no repeated tags
+    N.tag(i)  = strjoin(tgs, ';');
     N.note(i) = strjoin(string(nt(g == i & ~cellfun(@isempty, nt))), '; ');
 end
 end

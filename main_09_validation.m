@@ -22,6 +22,7 @@ clear; clc;
 startup_project;
 cfg = config();
 V = cfg.val;  tz = cfg.athlete.timezone;  HRrest = cfg.athlete.HRrest;
+sync_hrvlogger(cfg);                                     % new exports from Dropbox
 
 S = load(fullfile(cfg.paths.processed, 'activities.mat'), 'A');  A = S.A;
 t0 = cellfun(@(r) posixtime(r.t(1)), A.rec);            % start of every activity [s]
